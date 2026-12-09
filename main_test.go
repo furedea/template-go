@@ -4,10 +4,21 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/assert"
+	"pgregory.net/rapid"
 )
 
-func TestGreeting(t *testing.T) {
+func TestGreetingWithoutNameGreetsWorld(t *testing.T) {
 	t.Parallel()
 
-	assert.Equal(t, "Hello, World!", greeting())
+	assert.Equal(t, "Hello, World!", greeting(""))
+}
+
+func TestGreetingGreetsAnyGivenName(t *testing.T) {
+	t.Parallel()
+
+	rapid.Check(t, func(t *rapid.T) {
+		name := rapid.StringN(1, -1, -1).Draw(t, "name")
+
+		assert.Equal(t, "Hello, "+name+"!", greeting(name))
+	})
 }

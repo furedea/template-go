@@ -1,12 +1,19 @@
-// Command template-go prints a greeting and serves as the starting point for new Go projects.
+// Command template-go greets the name given as arguments and serves as the starting point for new Go projects.
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"os"
+	"strings"
+)
 
 func main() {
-	fmt.Println(greeting())
+	fmt.Println(greeting(strings.Join(os.Args[1:], " ")))
 }
 
-func greeting() string {
-	return "Hello, World!"
+func greeting(name string) string {
+	if name == "" {
+		name = "World"
+	}
+	return "Hello, " + name + "!"
 }

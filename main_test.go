@@ -1,6 +1,7 @@
 package main
 
 import (
+	"strings"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -13,12 +14,17 @@ func TestGreetingWithoutNameGreetsWorld(t *testing.T) {
 	assert.Equal(t, "Hello, World!", greeting(""))
 }
 
-func TestGreetingGreetsAnyGivenName(t *testing.T) {
+func TestGreetingKeepsAnyGivenNameRecoverable(t *testing.T) {
 	t.Parallel()
 
 	rapid.Check(t, func(t *rapid.T) {
 		name := rapid.StringN(1, -1, -1).Draw(t, "name")
 
-		assert.Equal(t, "Hello, "+name+"!", greeting(name))
+		got := greeting(name)
+
+		recovered, isGreeting := strings.CutPrefix(got, "Hello, ")
+		recovered, isExclaimed := strings.CutSuffix(recovered, "!")
+		assert.True(t, isGreeting && isExclaimed, "greeting %q", got)
+		assert.Equal(t, name, recovered)
 	})
 }

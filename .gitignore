@@ -16,3 +16,7 @@ logs/
 go.work
 go.work.sum
 /dist/
+
+# Mutation testing report and rapid's replay files for failed property runs.
+/gremlins.json
+testdata/rapid/

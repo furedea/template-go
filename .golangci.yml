@@ -8,6 +8,7 @@ linters:
     - gochecksumtype
     - gocognit
     - gocyclo
+    - depguard
     - gosec
     - ireturn
     - nolintlint
@@ -17,6 +18,19 @@ linters:
     - thelper
     - usetesting
   settings:
+    depguard:
+      rules:
+        # A test file without the `stateful` build tag is pure. Lint runs without tags, so the tagged
+        # files are never loaded here; see "Pure and stateful tests" in README.md.
+        pure-tests:
+          list-mode: lax
+          files:
+            - $test
+          deny:
+            - pkg: os/exec
+              desc: a pure test starts no process; move it to a file with //go:build stateful
+            - pkg: net
+              desc: a pure test uses no network (this covers net/http and net/http/httptest); move it to a file with //go:build stateful
     errcheck:
       check-blank: true
     gocognit:

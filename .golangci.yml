@@ -26,11 +26,19 @@ linters:
           list-mode: lax
           files:
             - $test
+          # depguard matches a pkg by prefix, so `net/http` covers net/http/httptest, and `net$` is the package
+          # `net` alone: net/url, net/netip, net/mail and net/textproto only parse values and stay allowed.
           deny:
             - pkg: os/exec
               desc: a pure test starts no process; move it to a file with //go:build stateful
-            - pkg: net
-              desc: a pure test uses no network (this covers net/http and net/http/httptest); move it to a file with //go:build stateful
+            - pkg: net$
+              desc: a pure test uses no network; move it to a file with //go:build stateful
+            - pkg: net/http
+              desc: a pure test uses no network; move it to a file with //go:build stateful
+            - pkg: net/rpc
+              desc: a pure test uses no network; move it to a file with //go:build stateful
+            - pkg: net/smtp
+              desc: a pure test uses no network; move it to a file with //go:build stateful
     errcheck:
       check-blank: true
     gocognit:

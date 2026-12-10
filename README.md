@@ -22,7 +22,7 @@ temporary directory. A test that needs any of those goes in a file that starts w
 - `go test ./...` runs the pure tests only; pre-commit runs this.
 - `go test -tags stateful ./...` runs all tests; CI runs this.
 
-golangci-lint (`depguard`, rule `pure-tests`) rejects `os/exec` and `net` (including `net/http`) in an untagged
-`_test.go` file. Lint runs without the tag, so it does not load the stateful files. It reads imports only: a
+golangci-lint (`depguard`, rule `pure-tests`) rejects `os/exec`, `net`, `net/http` (and its subpackages), `net/rpc`, and
+`net/smtp` in an untagged `_test.go` file; `net/url`, `net/netip`, and the other `net` subpackages stay allowed. Lint runs without the tag, so it does not load the stateful files. It reads imports only: a
 pure test that reaches a process, the network, or a file through another package, or that mutates the environment
 (`t.Setenv`), is not caught.
